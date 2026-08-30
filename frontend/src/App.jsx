@@ -1,0 +1,184 @@
+import { useState,useRef } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+
+function App() {
+  const [message,setMessage] = useState("");
+  const [job,setJob] = useState(null);
+  const [language, setLanguage] = useState("English");
+  const [transcript,setTranscript]= useState("");
+  const [recording,setRecoding] = useState(false);
+
+  const mediaRecorderRef = useRef(null);
+  const audioChunksRef = useRef([]);
+
+// =========================
+//This Function Analysis the text messages and 
+// retrives important points from them
+  async function analyzjob(){
+    try{
+    const response = await fetch(
+      "http://localhost:3000/api/Analyze",
+      {
+        method:"POST",
+        headers:{
+          "content-type":"application/json"
+        },
+        body: JSON.stringify({
+          message:message,
+          language: language
+        })
+      }
+    );
+    const data = await response.json();
+    setJob(data);
+  }catch(error){
+    console.error("job analysis failed:",error)
+  }
+}
+
+// =========================
+//START RECORDING FUNCTION HERE
+
+  async function StartRecording(){
+    try{
+    const stream= await navigator.mediaDevices.getUserMedia({audio:true});
+    const mediaRecorder = new MediaRecorder(stream);
+
+    mediaRecorderRef.current=mediaRecorder;
+    audioChunksRef.current=[];
+
+    mediaRecorder.ondataavailable=(event)=>{
+      if(event.data.size>0){
+        audioChunksRef.current.push(event.data);
+      }
+    };
+    mediaRecorder.onstop = async ()=>{
+      const audioBlob= new Blob(audioChunksRef.current,{
+        type:"audio/webm"
+      });
+
+      //Stop Microphone
+      stream.getTracks().forEach(track=>track.stop());
+      //Send Audio to BackEnd
+      await SendAudio(audioBlob);
+    };
+    mediaRecorder.start();
+    setRecoding(true);
+  }catch(error){
+    console.error("Microphone acess failed:",error)
+  }}
+
+// ========================= 
+// STOP RECORDING
+
+  function StopRecording(){
+    mediaRecorderRef.current?.stop();
+    setRecoding(false);
+  }
+
+// ========================= 
+//SEND AUDIO
+
+  async function SendAudio(audioBlob) {
+    if (!audioBlob) return;
+
+    const formData = new FormData();
+
+    formData.append("audio", audioBlob, "recording.webm");
+
+    // Speech → Text
+    const response = await fetch(
+        "http://localhost:3000/api/speech-to-text",
+        {
+            method: "POST",
+            body: formData
+        }
+    );
+
+    const data = await response.json();
+
+    console.log("Speech response:", data);
+
+    setTranscript(data.transcript);
+
+    // Text → Job Analysis + Preferred Language
+    const analyzeResponse = await fetch(
+        "http://localhost:3000/api/Analyze",
+        {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: data.transcript,
+                language: language
+            })
+        }
+    );
+
+    const jobData = await analyzeResponse.json();
+
+    console.log("Job response:", jobData);
+
+    setJob(jobData);
+}
+  return (
+    <div>
+      <h1>Kaam Ki Baat</h1>
+      <p>Apni bhasha mein job samjho.</p>
+      <label>Preferred Language:</label>
+      <select
+      value={language}
+      onChange={(e)=>{setLanguage(e.target.value)}}>
+        <option value="English">English</option>
+        <option value="Hindi">हिन्दी</option>
+        <option value="Marathi">मराठी</option>
+        <option value="Malayalam">മലയാളം</option>
+        <option value="Tamil">தமிழ்</option>
+        <option value="Telugu">తెలుగు</option>
+        <option value="Kannada">ಕನ್ನಡ</option>
+        <option value="Bengali">বাংলা</option>
+        <option value="Gujarati">ગુજરાતી</option>
+        <option value="Punjabi">ਪੰਜਾਬੀ</option>
+      </select>
+      <textarea
+      value={message}
+      onChange={(e)=>setMessage(e.target.value)}
+      placeholder='Job ka message yahan paste Karo...'
+      />
+      <br/>
+      <button onClick={analyzjob}>
+        Samjhao
+      </button>
+
+      <button onClick={recording? StopRecording: StartRecording}>
+        {recording? "⏹️ Stop Recording" : "🎙️ Start Recording"}
+      </button>
+
+      {transcript&&(
+        <div>
+          <h2>Transcript</h2>
+          <p>{transcript}</p>
+        </div>
+      )}
+
+      {job && (
+        <div>
+          <h2>Job Details</h2>
+          <p>Job: {job.jobTitle}</p>
+          <p>Company: {job.company}</p>
+          <p>Date: {job.date}</p>
+          <p>Time: {job.time}</p>
+          <p>Location: {job.location}</p>
+          <p>Salary: {job.salary}</p>
+          <p>{job.summary}</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default App;
