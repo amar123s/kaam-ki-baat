@@ -80,8 +80,9 @@ Bulbul v3 — text-to-speech capability is included in the project architecture 
 
 🚀 Getting Started
 
-1. Clone the repository
+1. Clone the Repository
 
+bash
 git clone https://github.com/YOUR_USERNAME/kaam-ki-baat.git
 cd kaam-ki-baat
 
@@ -101,7 +102,7 @@ Never commit the real .env file or API key.
 
 4. Start the backend
 
-npm run dev
+node server.js
 
 or use the start command configured in package.json.
 
