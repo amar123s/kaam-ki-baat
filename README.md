@@ -83,8 +83,7 @@ Bulbul v3 — text-to-speech capability is included in the project architecture 
 1. Clone the Repository
 
 bash
-git clone https://github.com/YOUR_USERNAME/kaam-ki-baat.git
-cd kaam-ki-baat
+git clone https://github.com/YOUR_USERNAME/kaam-ki-baat.git / cd kaam-ki-baat
 
 2. Install backend dependencies
 
