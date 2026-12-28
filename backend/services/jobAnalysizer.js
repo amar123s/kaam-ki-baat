@@ -42,6 +42,16 @@ Rules:
 5. Keep numbers and salary amounts accurate.
 6. Explain the job in simple language.
 7. If information is missing, return an empty string.
+8. Today's date is: ${new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" })}.
+9. Calculate all relative dates using today's date.
+   For example:
+   - "7 days from now" → calculate the exact calendar date.
+   - "next Monday" → return the actual date of next Monday.
+   - "tomorrow" → return tomorrow's calendar date.
+10. NEVER return relative phrases like "7 days from now",
+    "next week", or "tomorrow" in the date field.
+    Always return the calculated date.
+11. Format dates as DD Month YYYY.
 `
             },
             {
