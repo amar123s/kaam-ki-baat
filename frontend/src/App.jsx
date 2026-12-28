@@ -126,13 +126,29 @@ function App() {
     setJob(jobData);
 }
   return (
-    <div>
+  <main className="app-container">
+
+    {/* HEADER */}
+    <header className="hero-section">
+      <div className="brand-tag">
+        <span className="brand-dot"></span>
+        AI POWERED JOB ASSISTANT
+      </div>
+
       <h1>Kaam Ki Baat</h1>
+
       <p>Apni bhasha mein job samjho.</p>
-      <label>Preferred Language:</label>
+    </header>
+
+    {/* INPUT SECTION */}
+    <section className="input-card">
+
+      <label>Preferred Language</label>
+
       <select
-      value={language}
-      onChange={(e)=>{setLanguage(e.target.value)}}>
+        value={language}
+        onChange={(e) => setLanguage(e.target.value)}
+      >
         <option value="English">English</option>
         <option value="Hindi">हिन्दी</option>
         <option value="Marathi">मराठी</option>
@@ -144,41 +160,116 @@ function App() {
         <option value="Gujarati">ગુજરાતી</option>
         <option value="Punjabi">ਪੰਜਾਬੀ</option>
       </select>
+
+      <label>Job Description</label>
+
       <textarea
-      value={message}
-      onChange={(e)=>setMessage(e.target.value)}
-      placeholder='Job ka message yahan paste Karo...'
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+        placeholder="Paste your job message here..."
       />
-      <br/>
-      <button onClick={analyzjob}>
-        Samjhao
-      </button>
 
-      <button onClick={recording? StopRecording: StartRecording}>
-        {recording? "⏹️ Stop Recording" : "🎙️ Start Recording"}
-      </button>
+      <div className="action-buttons">
+        <button className="analyze-btn" onClick={analyzjob}>
+          ✨ Analyze Job
+        </button>
 
-      {transcript&&(
-        <div>
-          <h2>Transcript</h2>
-          <p>{transcript}</p>
+        <button
+          className="record-btn"
+          onClick={recording ? StopRecording : StartRecording}
+        >
+          {recording ? "⏹ Stop Recording" : "🎙 Start Recording"}
+        </button>
+      </div>
+
+    </section>
+
+    {/* TRANSCRIPT */}
+    {transcript && (
+      <section className="transcript-card">
+        <div className="section-heading">
+          <span className="section-icon">🎙</span>
+          <h2>Voice Transcript</h2>
         </div>
-      )}
 
-      {job && (
-        <div>
-          <h2>Job Details</h2>
-          <p>Job: {job.jobTitle}</p>
-          <p>Company: {job.company}</p>
-          <p>Date: {job.date}</p>
-          <p>Time: {job.time}</p>
-          <p>Location: {job.location}</p>
-          <p>Salary: {job.salary}</p>
-          <p>{job.summary}</p>
+        <p>{transcript}</p>
+      </section>
+    )}
+
+    {/* JOB DETAILS */}
+    {job && (
+      <section className="job-card">
+
+        <div className="job-header">
+          <div>
+            <span className="result-tag">AI ANALYSIS COMPLETE</span>
+            <h2>Job Overview</h2>
+            <p className="job-subtitle">
+              Here's everything you need to know about this opportunity.
+            </p>
+          </div>
+
+          <div className="job-icon">💼</div>
         </div>
-      )}
-    </div>
-  );
+
+        <div className="job-grid">
+
+          <div className="job-field">
+            <span>JOB TITLE</span>
+            <h3>{job.jobTitle || "Not specified"}</h3>
+          </div>
+
+          <div className="job-field">
+            <span>COMPANY</span>
+            <h3>{job.company || "Not specified"}</h3>
+          </div>
+
+          <div className="job-field">
+            <span>SALARY</span>
+            <h3 className="salary-value">
+              {job.salary || "Not specified"}
+            </h3>
+          </div>
+
+          <div className="job-field">
+            <span>LOCATION</span>
+            <h3>{job.location || "Not specified"}</h3>
+          </div>
+
+          <div className="job-field">
+            <span>DATE</span>
+            <h3>{job.date || "Not specified"}</h3>
+          </div>
+
+          <div className="job-field">
+            <span>TIME</span>
+            <h3>{job.time || "Not specified"}</h3>
+          </div>
+
+        </div>
+
+        <div className="summary-section">
+          <div className="summary-heading">
+            <span>✦</span>
+            <h3>AI Summary</h3>
+          </div>
+
+          <p>{job.summary || "No summary available."}</p>
+        </div>
+
+        <div className="job-footer">
+          <span>✦ Powered by AI</span>
+          <span>Kaam Ki Baat</span>
+        </div>
+
+      </section>
+    )}
+
+    <footer className="app-footer">
+      Made to make job opportunities easier to understand.
+    </footer>
+
+  </main>
+);
 }
-
 export default App;
