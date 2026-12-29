@@ -22,7 +22,7 @@ function App() {
   async function analyzjob(){
     try{
     const response = await fetch(
-      `${VITE_API_URL}/api/Analyze`,
+      `${API_URL}/api/Analyze`,
       {
         method:"POST",
         headers:{
@@ -93,7 +93,7 @@ function App() {
 
     // Speech → Text
     const response = await fetch(
-        `${VITE_API_URL}/api/speech-to-text`,
+        `${API_URL}/api/speech-to-text`,
         {
             method: "POST",
             body: formData
@@ -108,7 +108,7 @@ function App() {
 
     // Text → Job Analysis + Preferred Language
     const analyzeResponse = await fetch(
-        `${VITE_API_URL}/api/Analyze`,
+        `${API_URL}/api/Analyze`,
         {
             method: "POST",
             headers: {
