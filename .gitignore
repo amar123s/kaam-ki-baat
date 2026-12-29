@@ -2,3 +2,8 @@ node_modules/
 .env
 uploads/
 dist/
+.DS_Store
+*.mov
+*.docx
+.env
+node_modules/

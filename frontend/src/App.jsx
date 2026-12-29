@@ -4,6 +4,8 @@ import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 function App() {
   const [message,setMessage] = useState("");
   const [job,setJob] = useState(null);
@@ -20,7 +22,7 @@ function App() {
   async function analyzjob(){
     try{
     const response = await fetch(
-      "http://localhost:3000/api/Analyze",
+      `${VITE_API_URL}/api/Analyze`,
       {
         method:"POST",
         headers:{
@@ -91,7 +93,7 @@ function App() {
 
     // Speech → Text
     const response = await fetch(
-        "http://localhost:3000/api/speech-to-text",
+        `${VITE_API_URL}/api/speech-to-text`,
         {
             method: "POST",
             body: formData
@@ -106,7 +108,7 @@ function App() {
 
     // Text → Job Analysis + Preferred Language
     const analyzeResponse = await fetch(
-        "http://localhost:3000/api/Analyze",
+        `${VITE_API_URL}/api/Analyze`,
         {
             method: "POST",
             headers: {
