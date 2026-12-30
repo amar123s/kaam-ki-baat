@@ -34,8 +34,12 @@ function App() {
         })
       }
     );
-    const data = await response.json();
+    const text = await response.text();
+    console.log("RAW BACKEND RESPONSE:", text);
+
+    const data = text ? JSON.parse(text) : {};
     setJob(data);
+    
   }catch(error){
     console.error("job analysis failed:",error)
   }
