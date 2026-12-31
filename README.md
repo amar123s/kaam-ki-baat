@@ -118,17 +118,23 @@ The application follows a frontend-backend architecture with AI-powered language
 ```text
 kaam-ki-baat/
 │
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   ├── package.json
-│   └── .env.example
+├── .github/
 │
 ├── backend/
-│   ├── server.js
+│   ├── routes/
+│   ├── services/
+│   ├── uploads/
 │   ├── package.json
-│   └── .env.example
+│   └── server.js
 │
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   ├── package.json
+│   ├── index.html
+│   └── vite.config.js
+│
+├── .env.example
 ├── .gitignore
 └── README.md
 ```
